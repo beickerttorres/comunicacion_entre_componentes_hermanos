@@ -1,0 +1,110 @@
+.navigation-bar {
+  background: #f5f5f5;
+  padding: 1.5rem 2rem;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  border-top: 3px solid #ff6600;
+
+  .title-section {
+    margin-bottom: 1.5rem;
+
+    .nav-title {
+      margin: 0;
+      color: #001a4d;
+      font-size: 1.5rem;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+    }
+  }
+
+  .options-container {
+    .options-list {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+
+      .nav-item {
+        position: relative;
+
+        &.functional .nav-link {
+          cursor: pointer;
+          color: #001a4d;
+          background-color: white;
+          border: 2px solid #001a4d;
+
+          &:hover {
+            background-color: #e8f0ff;
+            border-color: #0033cc;
+            transform: translateY(-2px);
+          }
+        }
+
+        &:not(.functional) .nav-link {
+          cursor: not-allowed;
+          opacity: 0.5;
+          color: #999;
+          background-color: #efefef;
+          border: 2px solid #ddd;
+        }
+
+        &.active .nav-link {
+          background: linear-gradient(135deg, #ff6600 0%, #ff8533 100%);
+          color: white;
+          border-color: #ff6600;
+          box-shadow: 0 4px 12px rgba(255, 102, 0, 0.3);
+          font-weight: 700;
+        }
+
+        .nav-link {
+          display: inline-flex;
+          align-items: center;
+          gap: 0.5rem;
+          padding: 0.6rem 1.2rem;
+          border-radius: 20px;
+          font-size: 0.95rem;
+          font-weight: 600;
+          transition: all 0.3s ease;
+          border: 2px solid transparent;
+          background: none;
+          margin: 0;
+
+          .functional-badge {
+            font-size: 0.8rem;
+            font-weight: bold;
+            color: inherit;
+          }
+
+          &:focus {
+            outline: none;
+          }
+        }
+      }
+    }
+  }
+}
+
+@media (max-width: 768px) {
+  .navigation-bar {
+    padding: 1rem;
+
+    .title-section {
+      .nav-title {
+        font-size: 1.2rem;
+        margin-bottom: 1rem;
+      }
+    }
+
+    .options-container {
+      .options-list {
+        gap: 0.5rem;
+
+        .nav-item .nav-link {
+          padding: 0.5rem 1rem;
+          font-size: 0.85rem;
+        }
+      }
+    }
+  }
+}

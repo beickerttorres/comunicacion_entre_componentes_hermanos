@@ -1,0 +1,47 @@
+:host {
+  --color-primary: #001a4d;
+  --color-accent: #ff6600;
+  --color-light: #f5f5f5;
+  --color-text: #333;
+}
+
+.app-container {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  background-color: white;
+
+  app-componente-uno {
+    flex-shrink: 0;
+  }
+
+  app-componente-dos {
+    flex-shrink: 0;
+  }
+
+  router-outlet {
+    flex: 1;
+  }
+
+  router-outlet + * {
+    flex: 1;
+  }
+}
+
+::ng-deep {
+  * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+  }
+
+  body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: white;
+    color: var(--color-text);
+  }
+
+  button {
+    font-family: inherit;
+  }
+}

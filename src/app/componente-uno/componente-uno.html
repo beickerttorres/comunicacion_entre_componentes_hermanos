@@ -1,0 +1,16 @@
+<div class="interaction-bar">
+  <div class="logo-container">
+    <img [src]="logoUrl" alt="Yamaha Logo" class="logo">
+  </div>
+  
+  <div class="buttons-container">
+    <button 
+      *ngFor="let button of buttons"
+      [class.active]="isButtonActive(button.id)"
+      (click)="onButtonClick(button.id)"
+      class="nav-button"
+    >
+      {{ button.label }}
+    </button>
+  </div>
+</div>

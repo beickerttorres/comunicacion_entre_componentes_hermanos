@@ -1,0 +1,28 @@
+<div class="navigation-bar">
+  <div class="title-section">
+    <h2 class="nav-title">{{ categoryTitle }}</h2>
+  </div>
+
+  <nav class="options-container">
+    <ul class="options-list">
+      @for (option of navOptions; track option.id) {
+        <li 
+          [class.active]="isOptionActive(option)"
+          [class.functional]="isFunctional(option)"
+          class="nav-item"
+        >
+          <button 
+            (click)="onNavigate(option)"
+            [disabled]="!isFunctional(option)"
+            class="nav-link"
+          >
+            {{ option.label }}
+            @if (isFunctional(option)) {
+              <span class="functional-badge">✓</span>
+            }
+          </button>
+        </li>
+      }
+    </ul>
+  </nav>
+</div>
